@@ -1,0 +1,22 @@
+services:
+  logger:
+    image: balabit/syslog-ng:latest
+    container_name: logger
+    restart: unless-stopped
+    ports:
+      - "514:514/udp"
+    volumes:
+      - ./syslog-ng.conf:/etc/syslog-ng/syslog-ng.conf:ro
+    networks:
+      log-net:
+        ipv4_address: 172.21.0.20
+
+networks:
+  log-net:
+    name: log-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24
+          ip_range: 172.21.0.128/25
+          gateway: 172.21.0.1

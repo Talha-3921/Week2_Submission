@@ -1,0 +1,40 @@
+
+services:
+
+  web:
+
+    image: nginx:stable-alpine
+
+    container_name: web
+
+    restart: unless-stopped
+
+    ports:
+
+      - "8080:80"
+
+    networks:
+
+      web-net:
+
+        ipv4_address: 172.20.0.10
+
+
+
+networks:
+
+  web-net:
+
+    name: web-net
+
+    driver: bridge
+
+    ipam:
+
+      config:
+
+        - subnet: 172.20.0.0/24
+
+          ip_range: 172.20.0.128/25
+
+          gateway: 172.20.0.1
